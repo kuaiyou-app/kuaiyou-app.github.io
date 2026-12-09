@@ -1,6 +1,6 @@
 # Kuaiyou Website
 
-快游大师开源官网（Next.js 14 静态导出 → GitHub Pages）。
+快游大师开源官网（Next.js 14 静态导出 → GitHub Pages），配套快游大师 **3.0.0+**（SkillV2 嵌套积木、紧凑 V2 DSL 与视觉探针）及 `autoace-cli` MCP 工具链。
 
 - **站点**：https://kuaiyou-app.github.io/
 - **Android App**：https://autoace.kuaiyou-app.com/download
