@@ -5,7 +5,7 @@
 ## 环境
 
 - Node.js ≥ 20、npm ≥ 10
-- 手机已装快游大师：https://autoace.kuaiyou-app.com/download
+- 手机已装快游大师（推荐 **3.0.0+**，支持 SkillV2 嵌套积木、紧凑 V2 DSL 与视觉探针）：https://autoace.kuaiyou-app.com/download
 
 ## 1. 安装 CLI
 
@@ -25,7 +25,7 @@ npx -y skills add kuaiyou-app/kuaiyou-open-source --skill autoace -g -y
 
 ## 3. 配置 MCP
 
-引导用户：快游大师 → 设置 → 高级设置 → 开启「MCP 服务」→ 点击条目复制连接信息。写入当前客户端的用户/本地 MCP 配置（名称建议 `autoace`）：
+引导用户：在快游大师（3.0.0+）点击 **技能库顶栏「MCP」胶囊**（或 **我的 → 应用设置 → 开发者与高阶协同 → 电脑 AI 协同 (MCP)**）→ 开启服务 → 点击「复制给 Agent」。写入当前客户端的用户/本地 MCP 配置（名称建议 `autoace`）：
 
 ```json
 {
@@ -56,14 +56,14 @@ npx -y skills add kuaiyou-app/kuaiyou-open-source --skill autoace -g -y
 
 ## 4. 验证
 
-确认工具至少有：`pair_device`、`observe_screen`、`validate_kuaiyou_skill`、`push_reactive_skill`。
+确认工具至少有：`pair_device`、`observe_screen`、`get_kuaiyou_schema`、`validate_kuaiyou_skill`、`push_reactive_skill`。升级到 `autoace-cli 1.1.0+` 后还应包含 3.0.0 能力：`hydrate_kuaiyou_skill`、`get_skill`、`ocr_screen`、`color_probe`、`probe_selector`。
 
-可选：`pair_device` 后调用 `observe_screen` 冒烟。完整 UI 树用 `get_ui_tree`，不要把拉完整树当默认验收。
+可选：`pair_device` 后调用 `observe_screen` 冒烟（自绘界面 / Canvas 可用 `ocr_screen` / `color_probe` + `probe_selector`）。完整 UI 树用 `get_ui_tree`，不要把拉完整树当默认验收。
 
 若会话工具目录缺工具但 CLI `tools/list` 已有：新开对话后再验。缺 `plans_*` 不挡写技能。
 
 ## 5. 收尾
 
-验证通过后告知用户新开对话，用自然语言写/推送技能；后续由 **autoace** Skill 接管。默认主路径：`pair_device` → `observe_screen` → prompts/schema → validate → push（可 `run: true` 等到结束）。导入和运行须用户在手机上确认。
+验证通过后告知用户新开对话，用自然语言写/推送技能；后续由 **autoace** Skill 接管。默认主路径：`pair_device` → `observe_screen` → `get_kuaiyou_prompts` + `get_kuaiyou_schema(version: 2)`（3.0.0+ SkillV2）→ `validate_kuaiyou_skill` → `push_reactive_skill`（可带 `run: true`、`args`、`debug: true` 等到结束）。首次导入和运行须用户在手机上确认。
 
 文档：https://kuaiyou-app.github.io/docs/

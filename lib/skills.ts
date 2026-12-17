@@ -38,7 +38,9 @@ function resolveSkillsDir(): string {
   );
 }
 
-function extractExecutionMode(data: {
+export function extractExecutionMode(data: {
+  schema_version?: number;
+  body?: { kind?: string } | null;
   executionMode?: string;
   goals?: Array<{ constraints?: { executionMode?: string } }>;
 }): string {
@@ -51,6 +53,13 @@ function extractExecutionMode(data: {
   for (const goal of data.goals || []) {
     const mode = goal?.constraints?.executionMode;
     if (mode) modes.add(String(mode).toUpperCase());
+  }
+
+  if (modes.size === 0 && (data.schema_version === 2 || (data.body && typeof data.body === "object"))) {
+    const kind = data.body?.kind;
+    if (kind === "sequence") return "V2_SEQUENCE";
+    if (kind === "whenSeen") return "V2_WHEN_SEEN";
+    return "SKILL_V2";
   }
 
   if (modes.size === 0) return "DEFAULT";

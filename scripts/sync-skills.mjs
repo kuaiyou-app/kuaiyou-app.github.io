@@ -76,6 +76,17 @@ function syncAgentSkills() {
   );
 }
 
+function resolveExecutionMode(skill) {
+  if (skill.executionMode) return skill.executionMode;
+  if (skill.schema_version === 2 || (skill.body && typeof skill.body === "object")) {
+    const kind = skill.body?.kind;
+    if (kind === "sequence") return "V2_SEQUENCE";
+    if (kind === "whenSeen") return "V2_WHEN_SEEN";
+    return "SKILL_V2";
+  }
+  return "REACTIVE";
+}
+
 function buildIndex(skillsDir) {
   const index = [];
   for (const file of readdirSync(skillsDir)) {
@@ -88,7 +99,7 @@ function buildIndex(skillsDir) {
           id: skill.id,
           name: skill.name,
           description: skill.description || "",
-          executionMode: skill.executionMode || "REACTIVE",
+          executionMode: resolveExecutionMode(skill),
           file,
           updatedAt: statSync(filePath).mtime,
         });
